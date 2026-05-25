@@ -2,9 +2,7 @@ package com.github.dcendents.mybatis.generator.plugin.client;
 
 import java.util.List;
 import java.util.regex.Pattern;
-
 import lombok.NoArgsConstructor;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -12,7 +10,6 @@ import org.mybatis.generator.api.dom.java.Method;
 import org.mybatis.generator.api.dom.java.TopLevelClass;
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.XmlElement;
-
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 
 /**
@@ -20,160 +17,95 @@ import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
  */
 @NoArgsConstructor
 public class AlterResultMapPlugin extends PluginAdapter {
-	public static final String TABLE_NAME = "fullyQualifiedTableName";
-	public static final String RESULT_MAP_ID = "resultMapId";
 
-	private String tableName;
-	private String resultMapId;
+    public static final String TABLE_NAME = "fullyQualifiedTableName";
 
-	static final String RESULT_MAP_ATTRIBUTE = "resultMap";
-	static final Pattern ANNOTATION_PATTERN = Pattern.compile("@ResultMap\\(\".*\"\\)");
-	static final String ANNOTATION_FORMAT = "@ResultMap(\"%s\")";
+    public static final String RESULT_MAP_ID = "resultMapId";
 
-	@Override
-	public boolean validate(List<String> warnings) {
-		tableName = properties.getProperty(TABLE_NAME);
-		resultMapId = properties.getProperty(RESULT_MAP_ID);
+    private String tableName;
 
-		String warning = "Property %s not set for plugin %s";
-		if (!stringHasValue(tableName)) {
-			warnings.add(String.format(warning, TABLE_NAME, this.getClass().getSimpleName()));
-		}
-		if (!stringHasValue(resultMapId)) {
-			warnings.add(String.format(warning, RESULT_MAP_ID, this.getClass().getSimpleName()));
-		}
+    private String resultMapId;
 
-		return stringHasValue(tableName) && stringHasValue(resultMapId);
-	}
+    static final String RESULT_MAP_ATTRIBUTE = "resultMap";
 
-	private boolean tableMatches(IntrospectedTable introspectedTable) {
-		return tableName.equals(introspectedTable.getFullyQualifiedTableNameAtRuntime());
-	}
+    static final Pattern ANNOTATION_PATTERN = Pattern.compile("@ResultMap\\(\".*\"\\)");
 
-	void renameResultMapAttribute(XmlElement element, IntrospectedTable introspectedTable) {
-		if (tableMatches(introspectedTable)) {
-			List<Attribute> attributes = element.getAttributes();
+    static final String ANNOTATION_FORMAT = "@ResultMap(\"%s\")";
 
-			for (int i = 0; i < attributes.size(); i++) {
-				Attribute attribute = attributes.get(i);
-				if (RESULT_MAP_ATTRIBUTE.equals(attribute.getName())) {
-					Attribute newAtt = new Attribute(RESULT_MAP_ATTRIBUTE, resultMapId);
-					attributes.remove(i);
-					attributes.add(newAtt);
-					break;
-				}
-			}
-		}
-	}
+    @Override
+    public boolean validate(List<String> warnings) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void renameResultMapAttribute(Method method, IntrospectedTable introspectedTable) {
-		if (tableMatches(introspectedTable)) {
-			List<String> annotations = method.getAnnotations();
+    private boolean tableMatches(IntrospectedTable introspectedTable) {
+        return tableName.equals(introspectedTable.getFullyQualifiedTableNameAtRuntime());
+    }
 
-			for (int i = 0; i < annotations.size(); i++) {
-				String annotation = annotations.get(i);
-				if (ANNOTATION_PATTERN.matcher(annotation).matches()) {
-					String newAnnotation = String.format(ANNOTATION_FORMAT, resultMapId);
-					annotations.remove(i);
-					annotations.add(newAnnotation);
-					break;
-				}
-			}
-		}
-	}
+    void renameResultMapAttribute(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean sqlMapSelectByExampleWithoutBLOBsElementGenerated(XmlElement element,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(element, introspectedTable);
+    void renameResultMapAttribute(Method method, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return true;
-	}
+    @Override
+    public boolean sqlMapSelectByExampleWithoutBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean sqlMapSelectByExampleWithBLOBsElementGenerated(XmlElement element,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(element, introspectedTable);
+    @Override
+    public boolean sqlMapSelectByExampleWithBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return true;
-	}
+    @Override
+    public boolean sqlMapSelectByPrimaryKeyElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean sqlMapSelectByPrimaryKeyElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(element, introspectedTable);
+    @Override
+    public boolean sqlMapSelectAllElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return true;
-	}
+    @Override
+    public boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean sqlMapSelectAllElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(element, introspectedTable);
+    @Override
+    public boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return true;
-	}
+    @Override
+    public boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method, Interface interfaze,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
+    @Override
+    public boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return true;
-	}
+    @Override
+    public boolean clientSelectByPrimaryKeyMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
+    @Override
+    public boolean clientSelectByPrimaryKeyMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return true;
-	}
+    @Override
+    public boolean clientSelectAllMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method, Interface interfaze,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
-
-		return true;
-	}
-
-	@Override
-	public boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
-
-		return true;
-	}
-
-	@Override
-	public boolean clientSelectByPrimaryKeyMethodGenerated(Method method, Interface interfaze,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
-
-		return true;
-	}
-
-	@Override
-	public boolean clientSelectByPrimaryKeyMethodGenerated(Method method, TopLevelClass topLevelClass,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
-
-		return true;
-	}
-
-	@Override
-	public boolean clientSelectAllMethodGenerated(Method method, Interface interfaze,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
-
-		return true;
-	}
-
-	@Override
-	public boolean clientSelectAllMethodGenerated(Method method, TopLevelClass topLevelClass,
-			IntrospectedTable introspectedTable) {
-		renameResultMapAttribute(method, introspectedTable);
-
-		return true;
-	}
-
+    @Override
+    public boolean clientSelectAllMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
